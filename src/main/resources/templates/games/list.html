@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Spelkatalog</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
     <link rel="stylesheet" th:href="@{/css/site.css}">
 </head>
 <body>
@@ -19,14 +22,14 @@
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         <div class="col" th:each="game : ${games}">
-            <article class="card h-100 shadow-sm">
-                <div class="card-body">
+            <article class="card h-100 shadow-sm game-card">
+                <div class="card-body game-art">
                     <span class="badge text-bg-info mb-2" th:text="${game.genre}">Genre</span>
                     <h2 class="h5 card-title" th:text="${game.title}">Speltitel</h2>
-                    <p class="card-text text-secondary" th:text="${game.platform}">Plattform</p>
+                    <p class="card-text" th:text="${game.platform}">Plattform</p>
                     <p class="fw-semibold" th:text="|${#numbers.formatDecimal(game.price, 1, 2)} kr|">149,00 kr</p>
-                    <a class="btn btn-outline-primary btn-sm" th:href="@{/games/{id}(id=${game.id})}">Visa detaljer</a>
-                    <a class="btn btn-outline-secondary btn-sm" th:href="@{/games/{id}/edit(id=${game.id})}">Redigera</a>
+                    <a class="btn btn-primary btn-sm" th:href="@{/games/{id}(id=${game.id})}">Visa detaljer</a>
+                    <a class="btn btn-secondary btn-sm" th:href="@{/games/{id}/edit(id=${game.id})}">Redigera</a>
                 </div>
             </article>
         </div>

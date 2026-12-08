@@ -49,7 +49,7 @@
 
                 <div class="form-check mb-4">
                     <input type="checkbox" th:field="*{featured}" class="form-check-input">
-                    <label for="featured" class="form-check-label">Markera som utvalt spel</label>
+                    <label th:for="${#ids.prev('featured')}" class="form-check-label">Markera som utvalt spel</label>
                 </div>
 
                 <button type="submit" class="btn btn-primary" th:text="${submitLabel}">Spara</button>
