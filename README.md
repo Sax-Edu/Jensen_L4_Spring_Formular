@@ -16,6 +16,8 @@ och hur Service + Spring Data JPA sparar eller uppdaterar en post.
 
 ## Starta PostgreSQL
 
+Byt namn på .env.example till .env för att compose ska kunna hitta miljövariablerna
+
 Från projektets rot:
 
 ```bash
