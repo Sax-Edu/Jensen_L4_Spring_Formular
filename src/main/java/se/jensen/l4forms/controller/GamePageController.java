@@ -43,7 +43,8 @@ public class GamePageController {
     @GetMapping("/new")
     public String showCreateForm(Model model) {
         model.addAttribute("gameForm", new GameForm());
-        addFormMetadata(model, "Lägg till spel", "/games", "Spara spel", false, null);
+        addFormMetadata(model, "Lägg till spel", "/games", "Spara spel",
+                false, null);
         return "games/form";
     }
 
@@ -54,7 +55,8 @@ public class GamePageController {
             Model model) {
 
         if (bindingResult.hasErrors()) {
-            addFormMetadata(model, "Lägg till spel", "/games", "Spara spel", false, null);
+            addFormMetadata(model, "Lägg till spel", "/games", "Spara spel",
+                    false, null);
             return "games/form";
         }
 
@@ -71,7 +73,8 @@ public class GamePageController {
         }
 
         model.addAttribute("gameForm", GameForm.from(game));
-        addFormMetadata(model, "Redigera spel", "/games/" + id + "/edit", "Spara ändringar", true, id);
+        addFormMetadata(model, "Redigera spel", "/games/" + id + "/edit", "Spara ändringar",
+                true, id);
         return "games/form";
     }
 
@@ -83,7 +86,8 @@ public class GamePageController {
             Model model) {
 
         if (bindingResult.hasErrors()) {
-            addFormMetadata(model, "Redigera spel", "/games/" + id + "/edit", "Spara ändringar", true, id);
+            addFormMetadata(model, "Redigera spel", "/games/" + id + "/edit", "Spara ändringar",
+                    true, id);
             return "games/form";
         }
 
